@@ -1,0 +1,25 @@
+name: buildpilot-staging
+
+# Staging dry-run stack. In AWS the database is RDS PostgreSQL and documents live
+# in a private S3 bucket, so DATABASE_URL/STORAGE_BACKEND are supplied by the
+# environment (ECS task definition) instead of compose defaults.
+services:
+  app:
+    build: .
+    env_file:
+      - .env.staging
+    environment:
+      APP_ENV: staging
+      DEBUG: "false"
+      RUN_MIGRATIONS: "1"
+      SEED_DEMO_DATA: "0"
+      ENABLE_API_DOCS: "false"
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s

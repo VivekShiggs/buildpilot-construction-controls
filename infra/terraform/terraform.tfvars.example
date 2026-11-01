@@ -1,0 +1,28 @@
+# Copy to terraform.tfvars and adjust. Never commit real values.
+project_name = "buildpilot"
+environment  = "staging"
+aws_region   = "eu-west-1"
+
+app_image_tag      = "latest"
+app_desired_count  = 1
+app_min_count      = 1
+app_max_count      = 2
+app_cpu            = 512
+app_memory         = 1024
+
+# Staging keeps one NAT gateway. Use 2 for production AZ resilience.
+nat_gateway_count = 1
+
+rds_instance_class        = "db.t4g.micro"
+rds_multi_az              = false
+rds_deletion_protection   = false
+rds_backup_retention_days = 7
+
+# Leave empty to use the CloudFront hostname. To use your own domain, set both:
+# domain_name      = "staging.buildpilot.example"
+# hosted_zone_name = "buildpilot.example"
+
+alert_email        = "owner@example.com"
+monthly_budget_usd = 125
+
+enable_container_insights = false

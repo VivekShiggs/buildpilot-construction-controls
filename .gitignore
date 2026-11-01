@@ -1,0 +1,32 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Local data and secrets
+var/
+backups/
+.env
+.env.*
+!.env.example
+!.env.development.example
+!.env.staging.example
+!.env.production.example
+*.db
+*.sqlite3
+
+# Tooling / OS
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Terraform (commit .terraform.lock.hcl for reproducible provider versions)
+infra/**/.terraform/
+infra/**/*.tfstate
+infra/**/*.tfstate.*
+infra/**/*.tfplan
+infra/**/crash.log
+infra/**/terraform.tfvars

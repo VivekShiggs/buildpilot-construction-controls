@@ -1,0 +1,45 @@
+name: buildpilot-dev
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: buildpilot
+      POSTGRES_PASSWORD: buildpilot
+      POSTGRES_DB: buildpilot
+    ports:
+      - "5432:5432"
+    volumes:
+      - buildpilot-dev-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U buildpilot -d buildpilot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    environment:
+      APP_ENV: development
+      DEBUG: "true"
+      SECRET_KEY: local-docker-development-secret-key
+      DATABASE_URL: postgresql+psycopg://buildpilot:buildpilot@db:5432/buildpilot
+      STORAGE_BACKEND: local
+      LOCAL_STORAGE_PATH: /app/var/storage
+      AUTO_CREATE_TABLES: "false"
+      RUN_MIGRATIONS: "1"
+      SEED_DEMO_DATA: "1"
+      ENABLE_API_DOCS: "true"
+      CORS_ORIGINS: http://localhost:8000,http://127.0.0.1:8000
+      ALLOWED_HOSTS: "*"
+    ports:
+      - "8000:8000"
+    volumes:
+      - buildpilot-dev-storage:/app/var/storage
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  buildpilot-dev-db:
+  buildpilot-dev-storage:
