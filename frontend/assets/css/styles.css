@@ -589,6 +589,7 @@ img {
 }
 
 .user-chip:hover { background: rgba(255,255,255,.06); }
+.user-chip > svg { width: 13px; height: 13px; opacity: .4; flex: none; }
 
 .avatar {
   width: 32px; height: 32px;
@@ -1363,6 +1364,7 @@ img {
 }
 
 .tab:hover { color: var(--ink-soft); }
+.tab > svg { width: 15px; height: 15px; flex: none; vertical-align: -3px; }
 .tab.active { color: var(--navy-900); border-bottom-color: var(--amber); font-weight: 700; }
 
 .tab .count {
@@ -1992,6 +1994,7 @@ img {
   margin-bottom: 16px;
 }
 .info-banner svg { width: 16px; height: 16px; flex: none; margin-top: 1px; }
+.stack-sm > .row > svg { width: 16px; height: 16px; flex: none; margin-top: 1px; opacity: .7; }
 .info-banner.warn { background: var(--amber-soft); color: #8a5a06; }
 
 .split-label {

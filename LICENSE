@@ -1,0 +1,68 @@
+Copyright (c) 2026 Vivek Shiggs. All rights reserved.
+
+BuildPilot — construction project controls
+==========================================
+
+This repository, including its source code, user interface, documentation,
+diagrams, screenshots and all other contents (the "Software"), is proprietary
+and confidential.
+
+NO LICENSE IS GRANTED
+---------------------
+
+No license or right, express or implied, is granted to any person or entity
+except as expressly stated below. All rights are reserved by the copyright
+holder.
+
+PERMITTED USE
+-------------
+
+You may view and read the Software on GitHub for the limited purposes of
+evaluation, technical review, recruitment assessment and portfolio viewing.
+This permission does not include any right to use the Software in any product,
+service or commercial activity.
+
+PROHIBITED USE
+--------------
+
+Without the prior written permission of the copyright holder, you may not:
+
+1. copy, reproduce or store the Software, in whole or in part;
+2. modify, adapt, translate or create derivative works from the Software;
+3. merge, publish, distribute, sublicense, sell, rent, lease or lend the
+   Software;
+4. deploy, host or operate the Software, or any derivative of it, for any
+   purpose, including internal business use;
+5. use the Software, its architecture, data model, documentation or designs to
+   build a competing or substantially similar product;
+6. remove or alter any copyright, trademark or proprietary notice.
+
+CONTRIBUTIONS
+-------------
+
+No contribution to this repository is accepted unless a separate written
+agreement grants the copyright holder the necessary rights. Any unsolicited
+contribution is provided under the terms above and may be used by the copyright
+holder without obligation.
+
+NO WARRANTY
+-----------
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE AND NON-INFRINGEMENT. IN NO EVENT SHALL
+THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+TRADEMARKS
+----------
+
+"BuildPilot" and the BuildPilot logo are unregistered marks of the copyright
+holder. No trademark or branding rights are granted.
+
+LICENSING ENQUIRIES
+-------------------
+
+For commercial licensing, partnership or acquisition enquiries, contact the
+repository owner through GitHub (https://github.com/VivekShiggs).
