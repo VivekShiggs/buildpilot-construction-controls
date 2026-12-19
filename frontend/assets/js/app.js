@@ -28,6 +28,26 @@ import * as documentsView from "./views/documents.js";
 import * as reportsView from "./views/reports.js";
 import * as teamView from "./views/team.js";
 import * as settingsView from "./views/settings.js";
+import * as planningView from "./views/planning/index.js";
+
+const PLANNING_NAV_COLLAPSED_KEY = "bp_nav_planning_collapsed";
+
+const PLANNING_TABS = [
+  { tab: "dashboard", label: "Planning Dashboard", icon: "planning" },
+  { tab: "wbs", label: "WBS", icon: "wbs" },
+  { tab: "activities", label: "Activities", icon: "activity" },
+  { tab: "gantt", label: "Gantt Chart", icon: "gantt" },
+  { tab: "relationships", label: "Relationships", icon: "link" },
+  { tab: "critical-path", label: "Critical Path", icon: "critical" },
+  { tab: "baselines", label: "Baselines", icon: "baseline" },
+  { tab: "progress", label: "Progress", icon: "progress" },
+  { tab: "resources", label: "Resources", icon: "resources" },
+  { tab: "cost-loading", label: "Cost Loading", icon: "cost" },
+  { tab: "evm", label: "EVM", icon: "evm" },
+  { tab: "delay-analysis", label: "Delay Analysis", icon: "delay" },
+  { tab: "scenarios", label: "What-if Scenarios", icon: "scenario" },
+  { tab: "reports", label: "Reports", icon: "report" },
+];
 
 const NAV_GROUPS = [
   {
@@ -43,6 +63,16 @@ const NAV_GROUPS = [
         permission: "site_reports.read",
       },
     ],
+  },
+  {
+    label: "Planning & Scheduling",
+    key: "planning",
+    collapsible: true,
+    items: PLANNING_TABS.map((item) => ({
+      ...item,
+      path: "planning",
+      permission: "planning.read",
+    })),
   },
   {
     label: "Commercial",
@@ -90,6 +120,11 @@ const ROUTES = {
     permission: "procurement.read",
   },
   approvals: { title: "Approvals", render: approvalsView.render, permission: "approvals.read" },
+  planning: {
+    title: "Planning & Scheduling",
+    render: planningView.render,
+    permission: "planning.read",
+  },
   "site-reports": {
     title: "Site reports",
     render: siteReportsView.render,
@@ -121,6 +156,17 @@ function parseRoute() {
       permission: "projects.read",
     };
   }
+  if (parts[0] === "planning") {
+    const requestedTab = parts[1] || "dashboard";
+    const tab = PLANNING_TABS.some((item) => item.tab === requestedTab) ? requestedTab : "dashboard";
+    return {
+      ...ROUTES.planning,
+      name: "planning",
+      parts,
+      query,
+      params: { tab },
+    };
+  }
   const name = parts[0];
   const route = ROUTES[name] || { title: "Not found", missing: true };
   return { name, parts, query, params: {}, ...route };
@@ -138,13 +184,27 @@ function navMarkup(route) {
   const groupMarkup = NAV_GROUPS.map((group) => {
     const items = group.items.filter((item) => can(item.permission));
     if (!items.length) return "";
-    return `<div class="nav-group">
-      <div class="nav-label">${esc(group.label)}</div>
-      ${items
-        .map((item) => {
-          const active =
-            route.name === item.path || (item.path === "projects" && route.name === "project-detail");
-          return `<a class="nav-link ${active ? "active" : ""}" href="#/${item.path}">
+    const activeTab = route.params?.tab || "dashboard";
+    const planningActive = route.name === "planning";
+    let collapsed = false;
+    if (group.collapsible) {
+      try {
+        collapsed = !planningActive && localStorage.getItem(PLANNING_NAV_COLLAPSED_KEY) === "1";
+      } catch {
+        collapsed = false;
+      }
+    }
+    const links = items
+      .map((item) => {
+        const active =
+          route.name === item.path && !group.collapsible
+            ? true
+            : group.collapsible && planningActive
+              ? activeTab === item.tab
+              : route.name === item.path ||
+                (item.path === "projects" && route.name === "project-detail");
+        const href = group.collapsible ? `#/planning/${item.tab}` : `#/${item.path}`;
+        return `<a class="nav-link ${active ? "active" : ""}" href="${href}">
             ${icon(item.icon)}
             <span>${esc(item.label)}</span>
             ${
@@ -153,8 +213,19 @@ function navMarkup(route) {
                 : ""
             }
           </a>`;
-        })
-        .join("")}
+      })
+      .join("");
+    if (group.collapsible) {
+      return `<div class="nav-group nav-group-collapsible ${collapsed ? "collapsed" : ""}" data-nav-group="${esc(group.key || group.label)}">
+        <button type="button" class="nav-label nav-label-toggle" data-nav-toggle="${esc(group.key || group.label)}" aria-expanded="${collapsed ? "false" : "true"}">
+          <span>${esc(group.label)}</span>${icon("chevronDown")}
+        </button>
+        <div class="nav-group-items">${links}</div>
+      </div>`;
+    }
+    return `<div class="nav-group">
+      <div class="nav-label">${esc(group.label)}</div>
+      ${links}
     </div>`;
   }).join("");
   return groupMarkup || `<div class="empty small">No modules enabled for your role.</div>`;
@@ -248,6 +319,19 @@ function bindShell() {
     link.addEventListener("click", () => {
       sidebar?.classList.remove("open");
       backdrop?.classList.remove("open");
+    }, { signal })
+  );
+  document.querySelectorAll("[data-nav-toggle]").forEach((button) =>
+    button.addEventListener("click", () => {
+      const group = button.closest(".nav-group");
+      if (!group) return;
+      const collapsed = group.classList.toggle("collapsed");
+      button.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      try {
+        localStorage.setItem(PLANNING_NAV_COLLAPSED_KEY, collapsed ? "1" : "0");
+      } catch {
+        /* ignore */
+      }
     }, { signal })
   );
 

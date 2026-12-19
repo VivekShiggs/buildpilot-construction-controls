@@ -40,6 +40,13 @@ ALL_PERMISSIONS: Set[str] = {
     "models.read",
     "models.write",
     "audit.read",
+    "planning.read",
+    "planning.write",
+    "planning.baseline",
+    "planning.progress",
+    "planning.approve",
+    "planning.resources",
+    "planning.cost",
 }
 
 _READ_ONLY = {
@@ -56,6 +63,7 @@ _READ_ONLY = {
     "documents.read",
     "reports.read",
     "models.read",
+    "planning.read",
 }
 
 ROLE_PERMISSIONS: Dict[str, Set[str]] = {
@@ -83,6 +91,13 @@ ROLE_PERMISSIONS: Dict[str, Set[str]] = {
         "reports.read",
         "models.read",
         "models.write",
+        "planning.read",
+        "planning.write",
+        "planning.baseline",
+        "planning.progress",
+        "planning.approve",
+        "planning.resources",
+        "planning.cost",
     },
     "finance": {
         "company.read",
@@ -102,6 +117,9 @@ ROLE_PERMISSIONS: Dict[str, Set[str]] = {
         "documents.write",
         "reports.read",
         "models.read",
+        "planning.read",
+        "planning.cost",
+        "planning.approve",
     },
     "procurement": {
         "company.read",
@@ -121,6 +139,8 @@ ROLE_PERMISSIONS: Dict[str, Set[str]] = {
         "documents.write",
         "reports.read",
         "models.read",
+        "planning.read",
+        "planning.resources",
     },
     "site_engineer": {
         "company.read",
@@ -141,6 +161,8 @@ ROLE_PERMISSIONS: Dict[str, Set[str]] = {
         "reports.read",
         "models.read",
         "models.write",
+        "planning.read",
+        "planning.progress",
     },
     "viewer": set(_READ_ONLY),
 }

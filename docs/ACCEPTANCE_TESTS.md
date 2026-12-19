@@ -3,6 +3,10 @@
 **Current decision: local MVP accepted for staging preparation. Production is
 NO-GO until the staging gates in this document are complete and signed.**
 
+Release **v0.2.0** adds the Advanced Planning & Scheduling module. Planning
+evidence is recorded in sections 1–4 and the new staging checks STG-17 to
+STG-24; the production gates are unchanged.
+
 No AWS resource, domain or paid service has been created. The statuses below
 distinguish what has actually been executed from what is prepared but must be
 run in staging.
@@ -11,10 +15,11 @@ run in staging.
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| Local automated test suite | **PASS** | 36/36 tests, 1 Nov 2026 |
+| Local automated test suite | **PASS** | 77/77 tests (36 core + 41 planning), 19 Dec 2026 |
 | Local browser smoke test | **PASS** | Six demo roles, core CRUD, approvals, uploads, 3D model |
-| JavaScript module syntax | **PASS** | 25 ES modules imported without errors |
-| Alembic schema | **PASS** | Initial migration creates 23 tables; `alembic check` reports no drift |
+| Planning module browser QA | **PASS** | 14 planning tabs at desktop width, zero console errors; full baseline, progress, cost, EVM, TIA, scenario, report and XER round-trip workflow (19 Dec 2026) |
+| JavaScript module syntax | **PASS** | 31 ES modules imported without errors |
+| Alembic schema | **PASS** | Core + planning migrations create 44 tables (22 core + 22 `plan_*`); `alembic check` reports no drift |
 | Terraform formatting and validation | **PASS** | `terraform fmt -check`, `terraform validate` (Terraform 1.9.8, AWS provider 5.100) |
 | Environment guard rails | **PASS** | Staging refuses SQLite/local storage/development secret |
 | Backup script syntax | **PASS** | `bash -n` on all scripts |
@@ -32,11 +37,11 @@ Run from the repository root:
 
 ```bash
 .venv/bin/python -m pytest
-# 36 passed
+# 77 passed (36 core + 41 planning)
 
 DATABASE_URL="sqlite:///$(pwd)/var/mig-test.db" .venv/bin/alembic upgrade head
 DATABASE_URL="sqlite:///$(pwd)/var/mig-test.db" .venv/bin/alembic check
-# No new upgrade operations detected; 23 tables created
+# No new upgrade operations detected; 44 tables created (22 core + 22 planning)
 
 cd infra/terraform
 terraform fmt -check -recursive
@@ -59,6 +64,23 @@ The browser smoke test on 1 November 2026 covered:
 The demo database was modified by smoke testing (one demo LPO was approved).
 This does not affect the automated suite, which creates an isolated database.
 
+### Planning module QA (18–19 December 2026)
+
+- Seeded demo programme for RIV-001 via `python -m backend.app.seed_planning`
+  (64 activities, 95 relationships, 22 WBS nodes, 8 resources, 2 baselines,
+  3 progress updates, 3 delay events, 2 scenarios, 2 EVM snapshots).
+- Visual pass across all 14 planning tabs at simulated desktop width with zero
+  console errors; UI polish fixes (activity table padding, baseline
+  pluralisation, levelling empty state, EVM unallocated AC clamp).
+- End-to-end workflow exercised in the browser and API: baseline create →
+  approve → edit/re-approve blocked with `409` → authorised delete + audit;
+  progress draft → submit → approve; cost allocation; EVM snapshot; delay
+  event + TIA; scenario run and promote; CSV/XLSX/PDF downloads; XER export →
+  UI import with replace → post-import overview, progress, EVM, TIA, scenario,
+  report, export and baseline comparison (code fallback).
+- Demo data reseeded afterwards and left pristine; local server left running on
+  <http://127.0.0.1:8000> with health version `0.2.0`.
+
 ## 3. Automated test inventory
 
 | File | Tests | Main coverage |
@@ -71,7 +93,10 @@ This does not affect the automated suite, which creates an isolated database.
 | `tests/test_procurement.py` | 3 | PR to LPO conversion, totals/tax recalculation, validation, commitment creation |
 | `tests/test_projects_tasks.py` | 4 | Project CRUD/validation, task assignment and completion, members/summary, 3D model data |
 | `tests/test_roles.py` | 3 | Invitation lifecycle, revocation, role write matrix |
-| **Total** | **36** | |
+| `tests/test_planning_engine.py` | 23 | Calendar arithmetic, FS/SS/FF/SF logic, lags, milestones, all seven constraints incl. `FNET`/`SNLT`/`FNLT` and free-float `ALAP`, float, criticality, driving logic, cycles, retained logic, warnings, per-activity calendars |
+| `tests/test_planning_api.py` | 11 | Lazy setup, calendar CRUD, WBS hierarchy, activity codes, activity/relationship lifecycle, recalculation, role permissions, tenant isolation, baseline immutability/compare, progress workflow/lookahead |
+| `tests/test_planning_controls.py` | 7 | Resources/histogram/levelling, cost loading/EVM/cash flow/snapshots, delay/TIA, scenarios, all report formats, XER and MSPDI round-trips and error paths |
+| **Total** | **77** | |
 
 The suite uses SQLite with `create_all`, which keeps it fast. Schema creation
 through Alembic is verified separately; PostgreSQL behaviour must still be
@@ -106,6 +131,18 @@ verified in staging.
 | 23 | Billing alerts and budget | AWS Budgets, SNS alarms | Terraform validate | Pending deployment |
 | 24 | Separate dev/staging/prod configuration | `.env.*.example`, strict staging/production validation | Invalid/valid config check | PASS |
 | 25 | No public deploy before acceptance | This document and deployment guide | Process gate | Enforced |
+| 26 | Planning WBS, activities, logic and calendars | `routers/planning/core.py`, `models.py` planning models | `test_planning_api.py`, `test_planning_engine.py` | PASS |
+| 27 | CPM scheduling with constraints and warnings | `services/scheduling/cpm.py`, `calendars.py` | `test_planning_engine.py` | PASS |
+| 28 | Interactive Gantt and critical path views | `views/planning/gantt.js`, `core.js` | Browser QA across 14 tabs | PASS locally |
+| 29 | Immutable baselines and comparison | `services/planning/controls.py`, `routers/planning/controls.py` | `test_planning_api.py`, `test_planning_controls.py` | PASS |
+| 30 | Progress workflow and lookahead | `routers/planning/controls.py` | `test_planning_api.py` | PASS |
+| 31 | Resources, histogram and levelling | `services/planning/controls.py` | `test_planning_controls.py` | PASS |
+| 32 | Cost loading, EVM, snapshots and cash flow | `services/planning/controls.py` | `test_planning_controls.py` | PASS |
+| 33 | Delay register, EOT and TIA | `services/planning/analysis.py` | `test_planning_controls.py` | PASS |
+| 34 | What-if/recovery scenarios and promotion | `services/planning/analysis.py` | `test_planning_controls.py` | PASS |
+| 35 | Eight reports in CSV/XLSX/PDF | `routers/planning/io.py`, `services/csvutil.py` | `test_planning_controls.py` | PASS |
+| 36 | P6 XER and MSPDI exchange (supported subset) | `routers/planning/io.py` | `test_planning_controls.py`, browser round-trip | PASS locally; caveats documented |
+| 37 | Planning permissions and tenant isolation | `permissions.py`, `routers/planning/_helpers.py` | `test_planning_api.py` | PASS |
 
 ## 5. Staging functional acceptance
 
@@ -131,6 +168,14 @@ exceptional result.
 | STG-14 | Sign in as each role | Dashboard cards and navigation match the role matrix | ☐ |
 | STG-15 | Create a second company and cross-check IDs | No data from company A is visible in company B | ☐ |
 | STG-16 | Redeploy the application with the same image tag | Data survives; migrations are idempotent | ☐ |
+| STG-17 | Run `alembic upgrade head` against staging PostgreSQL | 22 `plan_*` tables created; core tables unchanged; `alembic check` clean | ☐ |
+| STG-18 | Create a WBS, activities, relationships and recalculate | Forecast dates, float, critical count and warnings match a hand check | ☐ |
+| STG-19 | Create → approve a baseline, then attempt edit/re-approve/reject/delete | Approved baseline returns `409`; authorised owner/admin delete works and is audited | ☐ |
+| STG-20 | Progress draft → submit → approve | Only approval moves actuals/data date; schedule recalculates and a run is recorded | ☐ |
+| STG-21 | Load cost allocations and open EVM | PV/EV/AC, SPI/CPI, EAC/ETC/VAC/TCPI reconcile with the staging budget and expenses | ☐ |
+| STG-22 | Run a delay TIA and a scenario, then promote | Results match the CPM base/impacted comparison; promotion changes only the intended rows | ☐ |
+| STG-23 | Download all eight reports in CSV/XLSX/PDF | Files open, columns match, values reconcile and formulas are escaped | ☐ |
+| STG-24 | Export XER/MSPDI, re-import with replace, review the programme | Import succeeds, CPM recalculates, baselines remain comparable and the UI warns about the supported subset | ☐ |
 
 ## 6. Security acceptance
 
@@ -187,6 +232,7 @@ exceptional result.
 | UAT-03 | Data accuracy spot-check | Budget, commitments, actuals and forecast reconcile to the source figures | ☐ |
 | UAT-04 | Export review | CSV columns and values are usable in the owner's spreadsheet process | ☐ |
 | UAT-05 | Owner sign-off | Written acceptance of scope, limitations and production budget | ☐ |
+| UAT-06 | Planning walkthrough with the planner | WBS, logic, dates, float, baselines, progress, EVM and delay outputs match the agreed programme | ☐ |
 
 ## 9. Known limitations and accepted risks
 
@@ -211,6 +257,14 @@ production pilot, or scheduled as a follow-up.
 | Audit records are append-only but have no retention/export policy | Long-term compliance evidence is not automated | Define retention before regulated projects |
 | Terraform state is local by default | Risk of state loss or conflicting applies | Configure the S3 backend with locking before the first shared deployment |
 | No CI/CD pipeline | Deployment is manual and operator-dependent | Follow `docs/DEPLOYMENT.md`; add CI after the pilot |
+| Planning works in whole working days only | No shifts, overtime or hourly calendars; float and lags are integer days | Accept for programme-level control; add shift calendars only if required |
+| Resource levelling is a heuristic | May leave residual overallocations or extend the finish when float is insufficient | Review the preview before applying; it is not an optimiser |
+| EVM is activity-based | PV is spread evenly across planned working days; no WBS cost accounts or revenue model | Accept for project-level earned value; add cost accounts later |
+| TIA is analytical, not a contractual determination | Results support negotiation but do not establish entitlement | Treat as evidence for the delay register, not legal advice |
+| XER/MSPDI exchange is a supported subset | XER loses calendar exceptions, resources and activity codes; MSPDI regenerates codes and flattens WBS names | Review the schedule after import; documented in `docs/IMPORT_EXPORT.md` |
+| Replace import clears direct planning attachments | Cost allocations, resource assignments, progress entry lines and delay activity links are deleted | Keep the checkbox off unless replacement is intended; baselines and delay/scenario records survive |
+| Site reports and documents are not yet linked to activities | Progress evidence stays in the site/document modules | Natural follow-up; planning dashboard already exposes programme health |
+| Planning demo seed is for local demonstration | `seed_planning.py` writes RIV-001 demo data and valuation expenses | Never run the demo seed in staging/production |
 
 ## 10. Go/no-go rules
 

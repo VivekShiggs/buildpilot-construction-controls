@@ -20,6 +20,7 @@ from .routers import (
     documents,
     finance,
     invitations,
+    planning,
     procurement,
     projects,
     reports,
@@ -37,7 +38,7 @@ logger = logging.getLogger("buildpilot")
 
 app = FastAPI(
     title=settings.app_name,
-    version="0.1.0",
+    version="0.2.0",
     description="Construction project controls, finance and procurement platform.",
     docs_url="/api/docs" if settings.enable_api_docs else None,
     redoc_url=None,
@@ -93,6 +94,10 @@ async def security_headers(request: Request, call_next):
     )
     if request.url.path.startswith("/api/"):
         response.headers["Cache-Control"] = "no-store"
+    elif request.url.path.startswith("/assets/"):
+        # Static assets are unhashed, so always revalidate: browsers and
+        # proxies keep the ETag but check for new releases on every page load.
+        response.headers["Cache-Control"] = "no-cache"
     if settings.is_production_like:
         response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
     return response
@@ -138,6 +143,7 @@ for api_router in (
     team.router,
     projects.router,
     tasks.router,
+    planning.router,
     budgets.router,
     finance.router,
     suppliers.router,

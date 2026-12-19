@@ -70,6 +70,19 @@ const PATHS = {
   package: '<path d="m16 3 5 3v12l-9 5-9-5V6l5-3z"/><path d="M3.3 6.3 12 11l8.7-4.7M12 21v-10"/>',
   hammer: '<path d="m15 12-8.5 8.5a2.1 2.1 0 0 1-3-3L12 9"/><path d="m18 15 3-3-3-3-1.5 1.5"/><path d="m14.5 8.5-3-3 3-3 3 3z"/>',
   fileCheck: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/>',
+  planning: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+  wbs: '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v3M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/>',
+  activity: '<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2"/><circle cx="3.5" cy="12" r="1.2"/><circle cx="3.5" cy="18" r="1.2"/>',
+  gantt: '<path d="M3 4v16"/><rect x="6" y="5" width="7" height="3" rx="1"/><rect x="10" y="10.5" width="8" height="3" rx="1"/><rect x="8" y="16" width="6" height="3" rx="1"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1"/>',
+  critical: '<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>',
+  baseline: '<path d="M6 3h12v18l-6-4-6 4z"/><path d="M9 8h6"/>',
+  progress: '<path d="M4 19a8 8 0 1 1 16 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.5"/>',
+  resources: '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.5a3 3 0 0 1 0 5.8"/><path d="M17 14.5a5.5 5.5 0 0 1 4 5.5"/>',
+  cost: '<circle cx="12" cy="12" r="9"/><path d="M15 8.5c-.7-1.2-1.8-1.9-3.2-1.9-1.9 0-3.3 1-3.3 2.4 0 1.5 1.3 2 3.3 2.5 2 .5 3.3 1 3.3 2.6 0 1.4-1.4 2.4-3.3 2.4-1.4 0-2.5-.7-3.2-1.9M12 5v14"/>',
+  evm: '<path d="M3 20h18"/><path d="M5 16l4-6 4 3 6-8"/><circle cx="19" cy="5" r="1.4"/>',
+  delay: '<path d="M6 3h12M6 21h12"/><path d="M7 3c0 5 5 5 5 9s-5 4-5 9M17 3c0 5-5 5-5 9s5 4 5 9"/>',
+  scenario: '<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M8 6.5c5 0 5 5.5 8 5.5M8 17.5c5 0 5-5.5 8-5.5"/>',
 };
 
 export function icon(name, className = "") {
