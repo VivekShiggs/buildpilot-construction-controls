@@ -3,7 +3,7 @@
 **Current decision: local MVP accepted for staging preparation. Production is
 NO-GO until the staging gates in this document are complete and signed.**
 
-Release **v0.2.0** adds the Advanced Planning & Scheduling module. Planning
+Release **v2.0.0** adds the Advanced Planning & Scheduling module. Planning
 evidence is recorded in sections 1–4 and the new staging checks STG-17 to
 STG-24; the production gates are unchanged.
 
@@ -79,7 +79,7 @@ This does not affect the automated suite, which creates an isolated database.
   UI import with replace → post-import overview, progress, EVM, TIA, scenario,
   report, export and baseline comparison (code fallback).
 - Demo data reseeded afterwards and left pristine; local server left running on
-  <http://127.0.0.1:8000> with health version `0.2.0`.
+  <http://127.0.0.1:8000> with health version `2.0.0`.
 
 ## 3. Automated test inventory
 

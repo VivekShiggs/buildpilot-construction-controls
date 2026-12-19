@@ -3,7 +3,7 @@
 All notable changes to BuildPilot are recorded here. The project follows
 [Semantic Versioning](https://semver.org/).
 
-## [0.2.0] — 2026-12-19
+## [2.0.0] — 2026-12-19
 
 Advanced Planning & Scheduling module (Primavera P6-inspired) integrated with
 the existing commercial controls.
@@ -66,7 +66,7 @@ the existing commercial controls.
 
 ### Changed
 
-- App version is now `0.2.0`.
+- App version is now `2.0.0`.
 - `/assets/` is served with `Cache-Control: no-cache` so unhashed ES modules
   revalidate after a release.
 - Critical Path report lists only driving predecessors; Baseline Comparison

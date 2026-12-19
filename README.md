@@ -10,7 +10,7 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.128-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![Tests](https://img.shields.io/badge/tests-77%20passing-brightgreen)](#tests)
-[![Release](https://img.shields.io/badge/release-v0.2.0-0B7285)](#features)
+[![Release](https://img.shields.io/badge/release-v2.0.0-0B7285)](#features)
 [![AWS](https://img.shields.io/badge/AWS-Terraform%20ready-FF9900?logo=amazonwebservices&logoColor=white)](docs/DEPLOYMENT.md)
 [![License](https://img.shields.io/badge/license-Proprietary-red)](#license)
 
@@ -32,7 +32,7 @@ Construction teams usually run projects across spreadsheets, WhatsApp threads an
 - **Programmes are controlled** — a built-in CPM engine, virtualised interactive Gantt, immutable baselines, progress workflow, resource levelling, cost loading, earned value, delay/TIA analysis, what-if scenarios and XER/MSPDI exchange.
 - **No frontend build step** — the SPA is plain ES modules served by FastAPI, so the whole product runs with one process and zero Node tooling.
 
-> **Status:** working product, **v0.2.0** (MVP plus the Advanced Planning & Scheduling module), run locally today. AWS infrastructure is written and validated in Terraform, but **nothing has been deployed and no paid cloud resources have been created**.
+> **Status:** working product, **v2.0.0** (MVP plus the Advanced Planning & Scheduling module), run locally today. AWS infrastructure is written and validated in Terraform, but **nothing has been deployed and no paid cloud resources have been created**.
 
 ---
 
@@ -146,7 +146,7 @@ Construction teams usually run projects across spreadsheets, WhatsApp threads an
 
 ## Features
 
-### Planning & scheduling (v0.2.0)
+### Planning & scheduling (v2.0.0)
 
 A Primavera P6-inspired **PLANNING & SCHEDULING** workspace with 14 tabs, built on its own CPM engine and additive `plan_*` tables (existing data is untouched).
 
@@ -429,7 +429,7 @@ docs/              planning, engine, exchange, deployment, environment,
 
 ## Scope and roadmap
 
-**Released (v0.2.0):** multi-tenant projects, programme, budgets and BOQ, expenses and commitments, suppliers, purchase requests and LPOs, configurable approvals with audit, site reports, private documents, CSV exports, role-aware dashboards, 3D massing, and the full **Planning & Scheduling** module (CPM engine, 14-tab workspace, interactive Gantt, baselines, progress, resources/levelling, cost loading, EVM, delay/TIA, scenarios, eight PDF/XLSX/CSV reports, P6 XER and MS Project XML exchange).
+**Released (v2.0.0):** multi-tenant projects, programme, budgets and BOQ, expenses and commitments, suppliers, purchase requests and LPOs, configurable approvals with audit, site reports, private documents, CSV exports, role-aware dashboards, 3D massing, and the full **Planning & Scheduling** module (CPM engine, 14-tab workspace, interactive Gantt, baselines, progress, resources/levelling, cost loading, EVM, delay/TIA, scenarios, eight PDF/XLSX/CSV reports, P6 XER and MS Project XML exchange).
 
 **Deliberately out of scope:** advanced BIM coordination, AI automation, native mobile apps, enterprise ERP integrations, scheduled email/PDF delivery, payment processing, and certified Primavera/Microsoft Project interoperability (XER/MSPDI exchange is a documented supported subset).
 
@@ -450,7 +450,7 @@ docs/              planning, engine, exchange, deployment, environment,
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | AWS staging/production runbook, DNS, TLS, backups |
 | [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) | Configuration and secret reference |
 | [docs/COST_ESTIMATE.md](docs/COST_ESTIMATE.md) | Monthly cost envelope and approval gates |
-| [CHANGELOG.md](CHANGELOG.md) | Release history (`v0.1.0`, `v0.2.0`) |
+| [CHANGELOG.md](CHANGELOG.md) | Release history (`v0.1.0`, `v2.0.0`) |
 
 ---
 

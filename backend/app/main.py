@@ -38,7 +38,7 @@ logger = logging.getLogger("buildpilot")
 
 app = FastAPI(
     title=settings.app_name,
-    version="0.2.0",
+    version="2.0.0",
     description="Construction project controls, finance and procurement platform.",
     docs_url="/api/docs" if settings.enable_api_docs else None,
     redoc_url=None,
